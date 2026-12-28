@@ -3361,70 +3361,8 @@ html[data-theme='dark'] .admin-page {
   }
 }
 
-/* ---------- Mobile Single-Section Navigation & First-Section Polish ---------- */
-@keyframes mobileSectionIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* ---------- Mobile First-Section Polish ---------- */
 @media (max-width: 960px) {
-  html:not([data-mobile-section]) #about,
-  html:not([data-mobile-section]) #services,
-  html:not([data-mobile-section]) #why-us,
-  html:not([data-mobile-section]) .cta-section,
-  html:not([data-mobile-section]) #contact,
-  html[data-mobile-section='home'] #about,
-  html[data-mobile-section='home'] #services,
-  html[data-mobile-section='home'] #why-us,
-  html[data-mobile-section='home'] .cta-section,
-  html[data-mobile-section='home'] #contact,
-  html[data-mobile-section='about'] #home,
-  html[data-mobile-section='about'] #services,
-  html[data-mobile-section='about'] #why-us,
-  html[data-mobile-section='about'] .cta-section,
-  html[data-mobile-section='about'] #contact,
-  html[data-mobile-section='services'] #home,
-  html[data-mobile-section='services'] #about,
-  html[data-mobile-section='services'] #why-us,
-  html[data-mobile-section='services'] .cta-section,
-  html[data-mobile-section='services'] #contact,
-  html[data-mobile-section='why-us'] #home,
-  html[data-mobile-section='why-us'] #about,
-  html[data-mobile-section='why-us'] #services,
-  html[data-mobile-section='why-us'] #contact,
-  html[data-mobile-section='contact'] #home,
-  html[data-mobile-section='contact'] #about,
-  html[data-mobile-section='contact'] #services,
-  html[data-mobile-section='contact'] #why-us,
-  html[data-mobile-section='contact'] .cta-section {
-    display: none;
-  }
-
-  html[data-mobile-section='home'] #home,
-  html[data-mobile-section='about'] #about,
-  html[data-mobile-section='services'] #services,
-  html[data-mobile-section='why-us'] #why-us,
-  html[data-mobile-section='why-us'] .cta-section,
-  html[data-mobile-section='contact'] #contact {
-    animation: mobileSectionIn 0.28s var(--ease-luxury) both;
-  }
-
-  /* Clear spacing under sticky navbar when viewing any section standalone */
-  #about,
-  #services,
-  #why-us,
-  #contact {
-    min-height: 100svh;
-    padding-top: calc(var(--header-height) + 1.75rem);
-    padding-bottom: 2.75rem;
-  }
-
   /* Show hero visual card FIRST on mobile and polish first section layout */
   .hero {
     min-height: auto;
@@ -3695,14 +3633,6 @@ html[data-theme='dark'] .admin-page {
   .hero__actions .btn .btn__icon {
     width: 15px;
     height: 15px;
-  }
-
-  #about,
-  #services,
-  #why-us,
-  #contact {
-    padding-top: calc(var(--header-height) + 1.25rem);
-    padding-bottom: 2.25rem;
   }
 }
 

@@ -61,28 +61,18 @@ export function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const initialSection = document.documentElement.dataset.mobileSection;
-    if (initialSection) setActiveId(initialSection);
-
-    const onSectionChange = (event: Event) => {
-      const nextId = (event as CustomEvent<string>).detail;
-      if (nextId) setActiveId(nextId);
-    };
-    window.addEventListener('kayan:section-change', onSectionChange);
-
     const ids = ['home', 'about', 'services', 'why-us', 'contact'];
+    const initialHash = window.location.hash.replace('#', '');
+    if (ids.includes(initialHash)) setActiveId(initialHash);
+
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (!('IntersectionObserver' in window) || !sections.length) {
-      return () => window.removeEventListener('kayan:section-change', onSectionChange);
-    }
+    if (!('IntersectionObserver' in window) || !sections.length) return;
 
-    const mobileMedia = window.matchMedia('(max-width: 960px)');
     const spy = new IntersectionObserver(
       (entries) => {
-        if (mobileMedia.matches) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveId(entry.target.id);
@@ -93,10 +83,7 @@ export function Header() {
     );
 
     sections.forEach((sec) => spy.observe(sec));
-    return () => {
-      spy.disconnect();
-      window.removeEventListener('kayan:section-change', onSectionChange);
-    };
+    return () => spy.disconnect();
   }, []);
 
   return (
